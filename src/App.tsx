@@ -1,14 +1,12 @@
-import { Check, Copy, Landmark, Mail, Phone } from 'lucide-react'
+import { Check, Copy, Gift, Landmark, Mail } from 'lucide-react'
 import { MotionConfig, useSpring } from 'motion/react'
 import { useEffect, useId, useState, type PointerEvent, type ReactNode } from 'react'
-import { HeroArt, MotifPanel, ProgramArt } from './components/art.tsx'
+import { HeroArt } from './components/art.tsx'
 import Footer from './components/Footer.tsx'
 import Header from './components/Header.tsx'
 import {
-  CountUp,
   ImageReveal,
   Magnetic,
-  Marquee,
   Reveal,
   RevealGroup,
   RevealItem,
@@ -16,42 +14,20 @@ import {
   Spotlight,
 } from './components/motion.tsx'
 import SmoothScroll from './components/SmoothScroll.tsx'
-import { ArrowLink, ButtonLink, Container, Eyebrow, Section, SectionHeading } from './components/ui.tsx'
+import { ButtonLink, Container, Eyebrow, Section, SectionHeading } from './components/ui.tsx'
 import {
   donationMethods,
   founderStatement,
   mission,
-  programs,
+  organisation,
   site,
-  stats,
   story,
+  supportItems,
   team,
   values,
   vision,
 } from './data/site.ts'
-import { palette as C } from './lib/palette.ts'
 import { buttonClass } from './lib/utils.ts'
-
-const invitations = [
-  {
-    eyebrow: 'Join us',
-    title: 'Become a member',
-    text: 'MOL Foundation is funded by its members through monthly contributions, donations from patrons and fundraising events.',
-    href: '#contact',
-    cta: 'Get in touch about membership',
-    art: 'forest' as const,
-  },
-  {
-    eyebrow: 'Give a gift',
-    title: 'Sponsor a child',
-    text: 'Education is a lifetime wealth that benefits a child, their family and the nation as a whole.',
-    href: '#donate',
-    cta: 'Ways to donate',
-    art: 'clay' as const,
-  },
-]
-
-const marqueeWords = [...values.map((v) => v.title), 'Educate a child', 'Build a nation']
 
 const timeFormat = new Intl.DateTimeFormat('en-GB', {
   timeZone: 'Africa/Freetown',
@@ -66,29 +42,6 @@ const partsFormat = new Intl.DateTimeFormat('en-GB', {
   hour: 'numeric',
   hourCycle: 'h23',
 })
-
-function SunMark() {
-  return (
-    <svg viewBox="0 0 32 32" className="h-7 w-7 shrink-0 sm:h-10 sm:w-10" aria-hidden="true">
-      <circle cx="16" cy="16" r="7" fill={C.ochre} />
-      {Array.from({ length: 8 }, (_, i) => {
-        const a = (i * Math.PI) / 4
-        return (
-          <line
-            key={i}
-            x1={16 + Math.cos(a) * 11}
-            y1={16 + Math.sin(a) * 11}
-            x2={16 + Math.cos(a) * 15}
-            y2={16 + Math.sin(a) * 15}
-            stroke={C.ochre}
-            strokeWidth="2"
-            strokeLinecap="round"
-          />
-        )
-      })}
-    </svg>
-  )
-}
 
 /** Sets up Invoker Commands (`command="--copy"`) with a click fallback for browsers without CommandEvent. */
 function useCopyCommands() {
@@ -295,7 +248,7 @@ export default function App() {
                   </Reveal>
                   <Reveal delay={0.9} className="mt-10 flex flex-col gap-3 sm:flex-row">
                     <Magnetic className="flex [&>*]:flex-1">
-                      <ButtonLink href="#programmes">See our work</ButtonLink>
+                      <ButtonLink href="#about">About us</ButtonLink>
                     </Magnetic>
                     <Magnetic className="flex [&>*]:flex-1">
                       <ButtonLink href="#support" variant="outline">
@@ -309,27 +262,6 @@ export default function App() {
                   pointerY={pointerY}
                   className="mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none"
                 />
-              </Container>
-            </section>
-
-            {/* Stats */}
-            <section aria-label="Our impact" className="bg-indigo text-paper">
-              <Container>
-                <RevealGroup as="dl" className="grid grid-cols-2 lg:grid-cols-4" stagger={0.12}>
-                  {stats.map((s, i) => (
-                    <RevealItem
-                      key={s.label}
-                      className={`flex flex-col-reverse py-10 sm:py-12 ${i % 2 === 1 ? 'border-l border-paper/15 pl-6 sm:pl-10' : ''} ${
-                        i > 0 ? 'lg:border-l lg:border-paper/15 lg:pl-10' : ''
-                      } ${i < 2 ? 'border-b border-paper/15 lg:border-b-0' : ''}`}
-                    >
-                      <dt className="mt-2 text-sm text-paper/60">{s.label}</dt>
-                      <dd className="font-serif text-5xl sm:text-6xl">
-                        <CountUp value={s.value} />
-                      </dd>
-                    </RevealItem>
-                  ))}
-                </RevealGroup>
               </Container>
             </section>
 
@@ -352,6 +284,11 @@ export default function App() {
                       </RevealItem>
                     ))}
                   </RevealGroup>
+                  <Reveal delay={0.2} className="mt-12 border-t border-line pt-10">
+                    <h3 className="font-serif text-3xl font-normal">Our organisation</h3>
+                    <p className="mt-4">{organisation}</p>
+                    <p className="mt-6 text-sm text-muted">UK Charity Registration Number: {site.charityNumber}</p>
+                  </Reveal>
                 </div>
               </div>
             </Section>
@@ -368,6 +305,46 @@ export default function App() {
                   <p className="mt-6 font-serif text-3xl leading-snug text-ink sm:text-4xl">{vision}</p>
                 </RevealItem>
               </RevealGroup>
+
+              <div className="mt-20 border-t border-ink/10 pt-16 sm:mt-24">
+                <SectionHeading eyebrow="What guides us" title="Our core values" />
+                <RevealGroup as="dl" className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-5" stagger={0.08}>
+                  {values.map((v) => (
+                    <RevealItem key={v.title}>
+                      <dt className="font-serif text-2xl text-ink">{v.title}</dt>
+                      <dd className="mt-2 text-sm">{v.text}</dd>
+                    </RevealItem>
+                  ))}
+                </RevealGroup>
+              </div>
+            </Section>
+
+            {/* Members */}
+            <Section id="members">
+              <SectionHeading
+                eyebrow="Our people"
+                title="Meet our members"
+                intro="The people behind the foundation."
+              />
+              <div className="mt-12 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
+                {team.map((member, i) => (
+                  <div key={member.name} className="group">
+                    <ImageReveal className="aspect-[4/5] bg-sand" delay={(i % 4) * 0.1}>
+                      <img
+                        src={member.photo}
+                        alt={`Portrait of ${member.name}`}
+                        loading="lazy"
+                        className="h-full w-full object-cover object-[50%_42%] transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
+                      />
+                    </ImageReveal>
+                    <Reveal delay={0.2 + (i % 4) * 0.1}>
+                      <h3 className="mt-6 font-serif text-2xl font-normal">{member.name}</h3>
+                      <p className="mt-1 text-sm text-muted">{member.role}</p>
+                      <p className="mt-4 text-sm">{member.bio}</p>
+                    </Reveal>
+                  </div>
+                ))}
+              </div>
             </Section>
 
             {/* Founder's statement */}
@@ -390,136 +367,30 @@ export default function App() {
               </figure>
             </Section>
 
-            {/* Values ticker */}
-            <div className="border-y border-line py-8 sm:py-10">
-              <Marquee>
-                {marqueeWords.map((word, i) => (
-                  <span key={word} className="flex items-center gap-8 pr-8 sm:gap-12 sm:pr-12">
-                    <span
-                      className={`font-serif text-5xl whitespace-nowrap sm:text-7xl ${
-                        i % 2 === 1 ? 'text-muted italic' : 'text-ink'
-                      }`}
-                    >
-                      {word}
-                    </span>
-                    <SunMark />
-                  </span>
-                ))}
-              </Marquee>
-            </div>
-
-            {/* Programmes */}
-            <Section id="programmes" tone="sand">
+            {/* Support & Donate */}
+            <Section id="support">
               <SectionHeading
-                eyebrow="What we do"
-                title="Our work in Sierra Leone"
-                intro="In partnership with our sponsors, we provide scholarships and school essentials, campaign against hunger, and give under-privileged young people the hope of becoming future leaders."
+                eyebrow="Make a difference"
+                title="Support our work"
+                intro="Your generosity helps underprivileged children in Sierra Leone stay in school and reach their goals. No donation is too small."
               />
-              <RevealGroup className="mt-12 grid gap-6 md:grid-cols-2 lg:mt-16 lg:gap-8" stagger={0.1}>
-                {programs.map((p, i) => (
-                  <RevealItem key={p.slug} as="article" className="flex h-full flex-col rounded-3xl bg-paper p-8 shadow-[0_1px_0_0_var(--color-line)] sm:p-10">
-                    <div className="flex items-start justify-between gap-6">
-                      <ProgramArt index={i} className="h-24 w-24 shrink-0 sm:h-28 sm:w-28" />
-                      <span className="font-serif text-lg text-muted">0{i + 1}</span>
-                    </div>
-                    <h3 className="mt-6 font-serif text-3xl leading-tight font-normal">{p.title}</h3>
-                    <p className="mt-3 text-ink">{p.summary}</p>
-                    <p className="mt-3 flex-1 text-sm">{p.description}</p>
-                    <ul className="mt-6 border-t border-line pt-2">
-                      {p.highlights.map((h) => (
-                        <li key={h} className="flex items-center gap-3 border-b border-line py-3 text-sm text-ink last:border-b-0">
+              <RevealGroup className="mt-12 grid gap-6 lg:mt-14 lg:grid-cols-2 lg:gap-8" stagger={0.15}>
+                <RevealItem>
+                  <MethodCard title="What you can give" icon={<Gift className={iconClass} strokeWidth={1.25} aria-hidden="true" />}>
+                    <ul className="border-t border-line">
+                      {supportItems.map((item) => (
+                        <li key={item} className="flex items-center gap-3 border-b border-line py-4 text-sm text-ink">
                           <Check className="h-4 w-4 shrink-0 text-forest" strokeWidth={1.5} aria-hidden="true" />
-                          {h}
+                          {item}
                         </li>
                       ))}
                     </ul>
-                  </RevealItem>
-                ))}
-              </RevealGroup>
-            </Section>
+                    <p className="mt-6 text-sm">To donate items, please get in touch and we’ll arrange collection or drop-off.</p>
+                  </MethodCard>
+                </RevealItem>
 
-            {/* Members */}
-            <Section id="members">
-              <SectionHeading
-                eyebrow="Our people"
-                title="Meet our members"
-                intro="Our trustees and members in the UK and Sierra Leone."
-              />
-              <div className="mt-12 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
-                {team.map((member, i) => (
-                  <div key={member.name} className="group">
-                    <ImageReveal className="aspect-[4/5] bg-sand" delay={(i % 4) * 0.1}>
-                      <img
-                        src={member.photo}
-                        alt={`Portrait of ${member.name}`}
-                        loading="lazy"
-                        className="h-full w-full object-cover object-[50%_42%] transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
-                      />
-                    </ImageReveal>
-                    <Reveal delay={0.2 + (i % 4) * 0.1}>
-                      <h3 className="mt-6 font-serif text-2xl font-normal">{member.name}</h3>
-                      <p className="mt-1 text-sm text-muted">{member.role}</p>
-                      <div className="mt-4 space-y-3 text-sm">
-                        {member.bio.map((para, j) => (
-                          <p key={j}>{para}</p>
-                        ))}
-                      </div>
-                    </Reveal>
-                  </div>
-                ))}
-              </div>
-            </Section>
-
-            {/* Quote */}
-            <Section tone="indigo">
-              <figure className="mx-auto max-w-4xl text-center">
-                <Reveal y={20}>
-                  <span className="block font-serif text-8xl leading-none text-ochre" aria-hidden="true">
-                    “
-                  </span>
-                </Reveal>
-                <blockquote className="-mt-4 font-serif text-3xl leading-snug text-balance text-paper sm:text-[2.75rem] sm:leading-[1.2]">
-                  <Reveal delay={0.1}>
-                    Education is the most powerful weapon which you can use to change the world.
-                  </Reveal>
-                </blockquote>
-                <Reveal delay={0.25} as="figcaption" className="mt-10 text-sm text-paper/60">
-                  <span className="text-paper">Nelson Mandela</span>
-                </Reveal>
-              </figure>
-            </Section>
-
-            {/* Support & Donate */}
-            <Section id="support">
-              <RevealGroup className="grid gap-14 lg:grid-cols-2 lg:gap-16" stagger={0.15}>
-                {invitations.map((item) => (
-                  <RevealItem key={item.title}>
-                    <a href={item.href} className="group block overflow-hidden rounded-3xl" tabIndex={-1} aria-hidden="true">
-                      <MotifPanel
-                        variant={item.art}
-                        className="aspect-[3/2] w-full transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
-                      />
-                    </a>
-                    <div className="mt-8">
-                      <Eyebrow>{item.eyebrow}</Eyebrow>
-                      <h3 className="mt-4 font-serif text-4xl font-normal">{item.title}</h3>
-                      <p className="mt-4 max-w-md">{item.text}</p>
-                      <div className="mt-6">
-                        <ArrowLink href={item.href}>{item.cta}</ArrowLink>
-                      </div>
-                    </div>
-                  </RevealItem>
-                ))}
-              </RevealGroup>
-
-              <div id="donate" tabIndex={-1} className="mt-20 scroll-mt-24 border-t border-line pt-20 outline-none sm:mt-24 sm:pt-24">
-                <SectionHeading
-                  eyebrow="How to give"
-                  title="Ways to donate"
-                  intro="We welcome all would-be patrons, donors and well-wishers. Please include your name in the payment reference so we can thank you."
-                />
-                <RevealGroup className="mt-12 grid gap-6 lg:mt-14 lg:grid-cols-2 lg:gap-8" stagger={0.15}>
-                  <RevealItem>
+                <RevealItem>
+                  <div id="donate" tabIndex={-1} className="h-full scroll-mt-24 outline-none">
                     <MethodCard title="Bank transfer" icon={<Landmark className={iconClass} strokeWidth={1.25} aria-hidden="true" />}>
                       <dl className="border-t border-line">
                         <DetailRow label="Bank" value={bank.bankName} />
@@ -527,32 +398,11 @@ export default function App() {
                         <DetailRow label="Account number" value={bank.accountNumber} copyable />
                         <DetailRow label="Sort code" value={bank.sortCode} copyable />
                       </dl>
+                      <p className="mt-6 text-sm">Please include your name in the payment reference so we can thank you.</p>
                     </MethodCard>
-                  </RevealItem>
-
-                  <RevealItem>
-                    <MethodCard title="In person" icon={<Phone className={iconClass} strokeWidth={1.25} aria-hidden="true" />}>
-                      <p className="text-sm">Please call and a member of our team will be happy to help you.</p>
-                      <div className="mt-6 space-y-8">
-                        {site.contact.offices.map((office) => (
-                          <div key={office.name}>
-                            <p className="text-[0.7rem] font-medium tracking-[0.22em] text-muted uppercase">{office.name}</p>
-                            <ul className="mt-3 border-t border-line">
-                              {office.phones.map((phone) => (
-                                <li key={phone} className="border-b border-line py-4 text-sm">
-                                  <a href={`tel:${phone.replace(/[^+\d]/g, '')}`} className="text-ink hover:text-forest">
-                                    {phone}
-                                  </a>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        ))}
-                      </div>
-                    </MethodCard>
-                  </RevealItem>
-                </RevealGroup>
-              </div>
+                  </div>
+                </RevealItem>
+              </RevealGroup>
             </Section>
 
             {/* Contact */}
@@ -625,10 +475,9 @@ export default function App() {
             {/* Closing call to action */}
             <Section tone="ink">
               <div className="mx-auto max-w-3xl text-center">
-                <SectionHeading center light title="Let’s build our nation together." />
+                <SectionHeading center light title="Educate a child. Empower a generation. Build a nation." />
                 <Reveal delay={0.2} as="p" className="mx-auto mt-6 max-w-lg text-lg">
-                  We welcome all would-be patrons, donors and well-wishers to join us in educating children for a better
-                  tomorrow.
+                  Together, we can transform lives and build a brighter future for the next generation.
                 </Reveal>
                 <Reveal delay={0.3} className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
                   <Magnetic className="flex [&>*]:flex-1">
@@ -637,8 +486,8 @@ export default function App() {
                     </ButtonLink>
                   </Magnetic>
                   <Magnetic className="flex [&>*]:flex-1">
-                    <ButtonLink href={`mailto:${site.contact.email}?subject=Partnership`} variant="outline-light">
-                      Become a partner
+                    <ButtonLink href="#contact" variant="outline-light">
+                      Get in touch
                     </ButtonLink>
                   </Magnetic>
                 </Reveal>

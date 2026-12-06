@@ -10,7 +10,8 @@ export const site = {
   shortName: 'MOL Foundation',
   tagline: 'Educate a Child, Build a Nation.',
   description:
-    'Make Our Leaders (MOL) Foundation is a charitable organisation that supports school-going children in Sierra Leone to achieve their educational objectives.',
+    'We empower underprivileged children in Sierra Leone through education, so they can reach their full potential and become future leaders.',
+  charityNumber: '1167909',
   founded: 2013,
   contact: {
     email: 'info@makeourleaders.org',
@@ -48,7 +49,6 @@ export const site = {
 
 export const navLinks = [
   { href: '#about', label: 'About' },
-  { href: '#programmes', label: 'Programmes' },
   { href: '#members', label: 'Members' },
   { href: '#support', label: 'Support' },
   { href: '#contact', label: 'Contact' },
@@ -113,7 +113,7 @@ export const programs: Program[] = [
 export type TeamMember = {
   name: string
   role: string
-  bio: string[]
+  bio: string
   photo: string
 }
 
@@ -121,131 +121,63 @@ export const team: TeamMember[] = [
   {
     name: 'Isatu Mansaray',
     role: 'Founder & Executive Director',
-    bio: [
-      'Isatu Mansaray is a graduate of the Institute of Public Administration and Management (IPAM) with a degree in Business Administration (Hons), and holds a master’s degree in Corporate Governance (Merit) from London South Bank University.',
-      'Highly energetic and forward thinking, with a wealth of knowledge in management, marketing, customer service and banking, and years of experience in humanitarian work. Passionate about giving back and contributing to society.',
-    ],
+    bio: 'A Sierra Leonean philanthropist and humanitarian, Isatu holds a degree in Business Administration from IPAM and a master’s in Corporate Governance from London South Bank University. She brings experience in management, marketing, banking and humanitarian work, and founded MOL Foundation in 2013 in the belief that education breaks the cycle of poverty.',
     photo: '/images/team/isatu-mansaray.jpg',
   },
   {
     name: 'Patrick Pratt',
     role: 'Deputy Executive Director',
-    bio: [
-      'Patrick Alfred Pratt, an ex-military serviceman in the British Army, is an Area Regional Manager for Ultimate Security Services (Bidvest). He is also an experienced Support Worker and a Global Goodwill Ambassador (GGA), UK.',
-      'He holds a BSc (Hons) in Security Management and Policies from the Open University, a BA (Hons) in International Relations and Politics from London Metropolitan University, and an MA in Human Rights, International Conflict and Social Justice.',
-      'A great team leader with a high level of fitness. Kind hearted, with an excellent sense of humour and a passion for humanity.',
-    ],
+    bio: 'A former British Army serviceman, Patrick is an Area Regional Manager for Ultimate Security Services and a Global Goodwill Ambassador. He holds degrees in Security Management, International Relations and Human Rights, and leads with kindness and humour.',
     photo: '/images/team/patrick-pratt.jpg',
-  },
-  {
-    name: 'Hawa Nadia Sumah',
-    role: 'National Co-ordinator',
-    bio: [
-      'Hawa Sumah is an IT Service Desk Research Analyst with experience in the legal and mining industries.',
-      'She has excellent research and analytical skills, is customer oriented, has wide knowledge of Microsoft packages, and is a good team player: hard working, versatile and an all-rounder.',
-      'She is keen on fashion design and is studying Garment Construction and Pattern Cutting. Hawa is a graduate of Arden University, UK.',
-    ],
-    photo: '/images/team/hawa-nadia-sumah.jpg',
-  },
-  {
-    name: 'Patricia Macauley',
-    role: 'Financial Secretary',
-    bio: [
-      'Patricia Macauley is a motivated Compliance Specialist working in the recruitment industry, with previous experience in banking, humanitarian work, customer service and sales.',
-      'A graduate of Fourah Bay College, University of Sierra Leone, with a bachelor’s degree in Sociology. A people’s person with great empathy and passion for the less privileged.',
-    ],
-    photo: '/images/team/patricia-macauley.jpg',
-  },
-  {
-    name: 'Saphibatu Conteh',
-    role: 'Secretary',
-    bio: [
-      'Saphibatu Conteh is a dedicated Customer Service Supervisor who holds a BSc (Hons) in Business Management from the University of Northampton.',
-      'She is hard working, flexible, adaptable and responsible, and offers a wide range of skills and experience. She is passionate about young people and believes that securing them a better future secures us a better world.',
-    ],
-    photo: '/images/team/saphibatu-conteh.jpg',
   },
   {
     name: 'Albert Gbassah',
     role: 'Member',
-    bio: [
-      'Albert Gbassah holds a Certificate in Community Development and a BSc (Hons) in Social Work. He works as an Advanced Practitioner in a Child Protection Team and has always been passionate about making a difference in people’s lives, through advocacy and empowerment in his community.',
-      'He hopes to use this platform to advocate for and challenge policies and legislation on behalf of children and young people in Sierra Leone, in a strategic and operational way that will make a difference in our beloved country.',
-    ],
+    bio: 'Albert holds a BSc in Social Work and is an Advanced Practitioner in a Child Protection Team. He is committed to advocating for children and young people in Sierra Leone and to challenging the policies that hold them back.',
     photo: '/images/team/albert-gbassah.jpg',
-  },
-  {
-    name: 'Balogun S. Lewis',
-    role: 'Member',
-    bio: [
-      'Balogun S. Lewis is the Managing Director of Baltic Interiors: a professional, experienced interior designer with extensive knowledge of all types of floor installation and interior design.',
-      'Excellent at customer relations, with great attention to detail, and passionate about giving back to society. A graduate of the London College of Building, Lambeth.',
-    ],
-    photo: '/images/team/balogun-lewis.jpg',
-  },
-  {
-    name: 'Hawa Turay',
-    role: 'Member',
-    bio: [
-      'Hawa Turay is a compassionate and hard-working person who is always ready to help others. She has worked in the care industry, helping vulnerable adults in their day-to-day lives, and previously worked in a financial institution as a banker.',
-    ],
-    photo: '/images/team/hawa-turay.jpg',
   },
   {
     name: 'Henrietta Ngegba',
     role: 'Member',
-    bio: [
-      'Henrietta Ngegba is a Senior Healthcare Professional with over 10 years’ experience in the domiciliary and residential care sector, providing assistance to the elderly with compassion and tact.',
-      'She handles difficult situations with great precision, is very organised and committed, and takes a lot of pride in her vocation. She is passionate about doing her bit for a world with equal opportunities for all, regardless of background or circumstances.',
-    ],
+    bio: 'Henrietta is a Senior Healthcare Professional with over 10 years’ experience caring for the elderly. Organised and committed, she is passionate about a world with equal opportunities for all, regardless of background.',
     photo: '/images/team/henrietta-ngegba.jpg',
-  },
-  {
-    name: 'Patricia Williams-Janneh',
-    role: 'Member',
-    bio: [
-      'Patricia Williams-Janneh is an experienced manager with a history of working in the hospital and healthcare and banking industries, skilled in Microsoft packages, customer service and people management.',
-      'A graduate of the Institute of Public Administration and Management (IPAM), University of Sierra Leone.',
-    ],
-    photo: '/images/team/patricia-williams-janneh.jpg',
   },
 ]
 
 export const story = [
-  'Make Our Leaders (MOL) Foundation was founded in 2013 by Isatu Mansaray, a Sierra Leonean philanthropist who worked as an Assistant Service Manager for one of the health providers in the UK. Ms Mansaray has always had the passion to make a difference in the lives of underprivileged children in her community, from when she lived in Sierra Leone. After high school she worked for Grassroots Empowerment for Self-Reliance, a non-governmental organisation in Sierra Leone, where she continued helping and working with children.',
-  'The passion grew stronger on a visit to Kambia town, in the Northern Province of Sierra Leone. There she saw children of school-going age working as labourers on a construction site, carrying firewood or fetching water while their peers were in school. Against this background, Ms Mansaray founded MOL Foundation in London as a non-governmental organisation to support underprivileged children, giving them a fair chance to achieve their educational potential.',
-  'MOL Foundation is a registered charity in the UK and Sierra Leone, with a Board of Trustees who supervise the management and affairs of the organisation. Our headquarters is in London, with a branch in Freetown. We are funded by our members through monthly contributions, donations from patrons and fundraising activities.',
+  'Isatu Mansaray founded MOL Foundation in London in 2013. Her work with children began in Sierra Leone, where after high school she joined the NGO Grassroots Empowerment for Self-Reliance.',
+  'On a visit to Kambia, in the Northern Province, she saw children of school age carrying firewood, fetching water and working on building sites while their peers were in class. She started the foundation to give children like them a fair chance at an education.',
 ]
 
-export const mission =
-  'In partnership with our sponsors, we provide educational support in the form of scholarships and other educational essentials, campaign against hunger, and give under-privileged young people opportunities and the hope of becoming future leaders.'
+export const organisation =
+  'We are a registered charity in the UK and Sierra Leone, overseen by a Board of Trustees, with our headquarters in London and a branch in Freetown. We are funded by members’ monthly contributions, donations from patrons and sponsors, and fundraising.'
 
-export const vision = 'Every child should be educated and given a fair chance to become self-reliant.'
+export const mission =
+  'To empower underprivileged children through scholarships, learning resources and the fight against hunger, so they grow into confident, self-reliant leaders.'
+
+export const vision =
+  'A society where every child has access to education, equal opportunities and the resources to become self-reliant.'
 
 export const founderStatement = {
-  text: 'Education is the greatest asset one can give to anyone. Therefore, do not hesitate to sponsor a child to acquire a lifetime wealth, education, which can benefit not only themselves and their families but the nation as a whole.',
-  quote: 'Giving is the master key to success, in all application of human life, for it is in giving that we receive.',
+  text: 'Education is one of the greatest gifts we can give a child. When you sponsor a child’s education, you restore hope, unlock potential and invest in the leaders of tomorrow. Together, we can break the cycle of poverty.',
+  quote: 'Giving is the master key to success in all aspects of human life, for it is in giving that we receive.',
   name: 'Isatu Mansaray',
   role: 'Founder & Executive Director',
 }
 
 export const values = [
-  {
-    title: 'Education',
-    text: 'Being born into poverty is no reason to deprive a child of the basic human right to an education.',
-  },
-  {
-    title: 'Nutrition',
-    text: 'Children also have a right to healthcare and proper nutrition, which is why we campaign against hunger.',
-  },
-  {
-    title: 'Excellence',
-    text: 'We inspire students and teachers to strive for academic excellence by nurturing every gift, talent and potential.',
-  },
-  {
-    title: 'Self-reliance',
-    text: 'We empower young people to become independent and useful citizens with a fair chance in life.',
-  },
+  { title: 'Education', text: 'A fundamental right and a powerful tool for change.' },
+  { title: 'Equality', text: 'Every child deserves a fair chance, whatever their circumstances.' },
+  { title: 'Compassion', text: 'We serve children with kindness, dignity and respect.' },
+  { title: 'Integrity', text: 'We are transparent, accountable and ethical.' },
+  { title: 'Empowerment', text: 'We help children become confident, independent leaders.' },
+]
+
+export const supportItems = [
+  'Gently used clothes and shoes',
+  'Books and educational materials',
+  'Toys in good condition',
+  'Financial contributions of any amount',
 ]
 
 export const milestones = [
