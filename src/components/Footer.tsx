@@ -61,9 +61,11 @@ export default function Footer({ onHome = true }: { onHome?: boolean }) {
               <p key={office.name}>
                 <span className="block text-paper">{office.name}</span>
                 {office.address.join(', ')}
-                <a href={`tel:${office.phones[0].replace(/[^+\d]/g, '')}`} className={`${linkClass} block`}>
-                  {office.phones[0]}
-                </a>
+                {office.phones.map((phone) => (
+                  <a key={phone} href={`tel:${phone.replace(/[^+\d]/g, '')}`} className={`${linkClass} block`}>
+                    {phone}
+                  </a>
+                ))}
               </p>
             ))}
             <a href={`mailto:${site.contact.email}`} className={`${linkClass} block break-all`}>

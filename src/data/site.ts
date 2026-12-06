@@ -22,17 +22,17 @@ export const site = {
       {
         name: 'United Kingdom',
         note: 'Headquarters',
-        address: ['6 Quenington Court, Ebley Close', 'London SE15 6BE'],
-        phones: ['+44 7880 344408', '+44 7404 895106'],
+        address: ['114-126 Westmore Street', 'London SE7 8NQ'],
+        phones: ['+44 7880 344408', '+44 7557 326947'],
       },
       {
         name: 'Sierra Leone',
         note: 'Freetown branch',
-        address: ['7 Goderich Road, Lumley', 'Freetown'],
-        phones: ['+232 77 744955', '+232 78 554427'],
+        address: ['Lakka Village', 'Freetown'],
+        phones: ['+232 78 554427', '+232 99 0023 23'],
       },
     ],
-    /** Not stated on the previous website. Confirm before publishing. */
+    /** Confirmed by the charity. */
     hours: 'Monday to Friday, 9:00 to 17:00 GMT',
   },
   social: {
