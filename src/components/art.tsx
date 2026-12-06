@@ -157,7 +157,7 @@ function DrawPath({ d, delay = 0, duration = 2.4 }: { d: string; delay?: number;
 /* ---------- compositions ---------- */
 
 /**
- * Home page hero: a sun rising inside an indigo arch over three figures.
+ * Home page hero: a sun rising inside an plum arch over three figures.
  * Pass pointer motion values (-1..1) for parallax; the sun also sinks as the page scrolls.
  */
 export function HeroArt({
@@ -199,7 +199,7 @@ export function HeroArt({
         transition={{ duration: 1.4, ease }}
       >
         <g clipPath={`url(#${id}a)`}>
-          <rect width="600" height="680" fill={C.indigo} />
+          <rect width="600" height="680" fill={C.plum} />
           <motion.g style={{ x: ringX }}>
             {[172, 212].map((r, i) => (
               <motion.circle
@@ -208,7 +208,7 @@ export function HeroArt({
                 cy="300"
                 r={r}
                 fill="none"
-                stroke={C.ochre}
+                stroke={C.gold}
                 strokeWidth="1.5"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: [0.4 - i * 0.2, 0.12, 0.4 - i * 0.2], scale: [1, 1.05, 1] }}
@@ -221,7 +221,7 @@ export function HeroArt({
               cx="300"
               cy="300"
               r="124"
-              fill={C.ochre}
+              fill={C.gold}
               initial={{ y: 260 }}
               animate={{ y: 0 }}
               transition={{ duration: 2.2, ease, delay: 0.35 }}
@@ -233,7 +233,7 @@ export function HeroArt({
               cy="705"
               rx="290"
               ry="190"
-              fill={C.forest}
+              fill={C.grape}
               initial={{ y: 200 }}
               animate={{ y: 0 }}
               transition={{ duration: 1.8, ease, delay: 0.55 }}
@@ -243,7 +243,7 @@ export function HeroArt({
               cy="725"
               rx="280"
               ry="200"
-              fill={C.clay}
+              fill={C.violet}
               initial={{ y: 220 }}
               animate={{ y: 0 }}
               transition={{ duration: 1.8, ease, delay: 0.7 }}
@@ -260,12 +260,12 @@ export function HeroArt({
       <motion.g style={{ x: leafX }}>
         <Grow delay={0.9}>
           <Sway duration={6} amount={2.5}>
-            <Sprig x={70} y={680} rotate={-10} scale={1.45} color={C.forest} />
+            <Sprig x={70} y={680} rotate={-10} scale={1.45} color={C.grape} />
           </Sway>
         </Grow>
         <Grow delay={1.1}>
           <Sway duration={7} delay={0.8} amount={3}>
-            <Sprig x={532} y={680} rotate={12} scale={1.25} mirror color={C.clay} />
+            <Sprig x={532} y={680} rotate={12} scale={1.25} mirror color={C.violet} />
           </Sway>
         </Grow>
       </motion.g>
@@ -273,18 +273,18 @@ export function HeroArt({
       <motion.g style={{ x: dotX, y: dotY }}>
         <motion.g initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 120, damping: 10, delay: 1.4 }} style={{ originX: 0.5, originY: 0.5 }}>
           <Float distance={10} duration={6}>
-            <circle cx="104" cy="104" r="16" fill={C.clay} />
+            <circle cx="104" cy="104" r="16" fill={C.violet} />
           </Float>
         </motion.g>
         <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 1.6 }}>
           <Float distance={6} duration={4} delay={0.4}>
-            <circle cx="512" cy="88" r="7" fill={C.ochre} />
+            <circle cx="512" cy="88" r="7" fill={C.gold} />
           </Float>
           <Float distance={8} duration={5} delay={1}>
-            <circle cx="540" cy="122" r="4" fill={C.ochre} />
+            <circle cx="540" cy="122" r="4" fill={C.gold} />
           </Float>
           <Float distance={5} duration={3.5} delay={0.2}>
-            <circle cx="556" cy="72" r="3" fill={C.ochre} />
+            <circle cx="556" cy="72" r="3" fill={C.gold} />
           </Float>
         </motion.g>
       </motion.g>
@@ -300,27 +300,27 @@ export function ProgramArt({ index, className = '' }: { index: number; className
     <svg viewBox="0 0 240 240" className={className} aria-hidden="true">
       {variant === 0 && (
         <>
-          <path d="M40 228 V120 A80 80 0 0 1 200 120 V228 Z" fill={C.indigo} />
-          <circle cx="120" cy="122" r="36" fill={C.ochre} />
+          <path d="M40 228 V120 A80 80 0 0 1 200 120 V228 Z" fill={C.plum} />
+          <circle cx="120" cy="122" r="36" fill={C.gold} />
           <Figures x={88} base={228} scale={0.42} color={C.paper} />
         </>
       )}
 
       {variant === 1 && (
         <>
-          <circle cx="92" cy="122" r="64" fill={C.clay} />
-          <circle cx="148" cy="122" r="64" fill={C.indigo} fillOpacity="0.92" />
-          <circle cx="120" cy="40" r="10" fill={C.ochre} />
-          <Sprig x={120} y={232} scale={0.5} color={C.forest} />
+          <circle cx="92" cy="122" r="64" fill={C.violet} />
+          <circle cx="148" cy="122" r="64" fill={C.plum} fillOpacity="0.92" />
+          <circle cx="120" cy="40" r="10" fill={C.gold} />
+          <Sprig x={120} y={232} scale={0.5} color={C.grape} />
         </>
       )}
 
       {variant === 2 && (
         <>
-          <rect x="36" y="150" width="52" height="78" rx="8" fill={C.ochre} />
-          <rect x="94" y="108" width="52" height="120" rx="8" fill={C.clay} />
-          <rect x="152" y="66" width="52" height="162" rx="8" fill={C.indigo} />
-          <circle cx="178" cy="34" r="14" fill={C.forest} />
+          <rect x="36" y="150" width="52" height="78" rx="8" fill={C.gold} />
+          <rect x="94" y="108" width="52" height="120" rx="8" fill={C.violet} />
+          <rect x="152" y="66" width="52" height="162" rx="8" fill={C.plum} />
+          <circle cx="178" cy="34" r="14" fill={C.grape} />
         </>
       )}
 
@@ -335,14 +335,14 @@ export function ProgramArt({ index, className = '' }: { index: number; className
                 y1={210 + Math.sin(a) * 96}
                 x2={120 + Math.cos(a) * 128}
                 y2={210 + Math.sin(a) * 128}
-                stroke={C.ochre}
+                stroke={C.gold}
                 strokeWidth="6"
                 strokeLinecap="round"
               />
             )
           })}
-          <path d="M36 210 A84 84 0 0 1 204 210 Z" fill={C.forest} />
-          <circle cx="120" cy="178" r="20" fill={C.clay} />
+          <path d="M36 210 A84 84 0 0 1 204 210 Z" fill={C.grape} />
+          <circle cx="120" cy="178" r="20" fill={C.violet} />
           <rect x="30" y="214" width="180" height="10" rx="5" fill={C.ink} fillOpacity="0.85" />
         </>
       )}
@@ -351,10 +351,10 @@ export function ProgramArt({ index, className = '' }: { index: number; className
 }
 
 const motifs = [
-  { arch: C.indigo, sun: C.ochre, leaf: C.forest },
-  { arch: C.forest, sun: C.ochre, leaf: C.clay },
-  { arch: C.clay, sun: C.paper, leaf: C.forest },
-  { arch: C.ink, sun: C.clay, leaf: C.forest },
+  { arch: C.plum, sun: C.gold, leaf: C.grape },
+  { arch: C.grape, sun: C.gold, leaf: C.violet },
+  { arch: C.violet, sun: C.paper, leaf: C.grape },
+  { arch: C.ink, sun: C.violet, leaf: C.grape },
 ]
 
 /** Compact arch-and-sun motif shown in inner page headers. */
@@ -395,10 +395,10 @@ export function HeaderMotif({ variant = 0, className = '' }: { variant?: number;
       </Grow>
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 1.2 }}>
         <Float distance={6} duration={4}>
-          <circle cx="270" cy="44" r="7" fill={C.ochre} />
+          <circle cx="270" cy="44" r="7" fill={C.gold} />
         </Float>
         <Float distance={5} duration={5} delay={0.6}>
-          <circle cx="294" cy="70" r="4" fill={C.clay} />
+          <circle cx="294" cy="70" r="4" fill={C.violet} />
         </Float>
       </motion.g>
     </svg>
@@ -406,21 +406,21 @@ export function HeaderMotif({ variant = 0, className = '' }: { variant?: number;
 }
 
 /** Full-bleed artwork panel used in place of photos for calls to action. Animates when scrolled into view. */
-export function MotifPanel({ variant, className = '' }: { variant: 'clay' | 'forest'; className?: string }) {
-  const bg = variant === 'clay' ? C.clay : C.forest
+export function MotifPanel({ variant, className = '' }: { variant: 'violet' | 'grape'; className?: string }) {
+  const bg = variant === 'violet' ? C.violet : C.grape
   const inView = { initial: 'hidden', whileInView: 'show', viewport: { once: true, margin: '0px 0px -15% 0px' } } as const
 
   return (
     <motion.svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" className={className} aria-hidden="true" {...inView}>
       <rect width="600" height="400" fill={bg} />
-      {variant === 'clay' ? (
+      {variant === 'violet' ? (
         <>
           {[180, 140, 100, 60].map((r, i) => (
             <motion.path
               key={r}
               d={`M${300 - r} 400 A${r} ${r} 0 0 1 ${300 + r} 400`}
               fill="none"
-              stroke={i % 2 === 0 ? C.paper : C.ochre}
+              stroke={i % 2 === 0 ? C.paper : C.gold}
               strokeWidth="16"
               variants={{
                 hidden: { pathLength: 0 },
@@ -432,7 +432,7 @@ export function MotifPanel({ variant, className = '' }: { variant: 'clay' | 'for
             variants={{ hidden: { y: 60, opacity: 0 }, show: { y: 0, opacity: 1, transition: { duration: 1.6, ease, delay: 0.5 } } }}
           >
             <Float distance={10} duration={6}>
-              <circle cx="470" cy="110" r="42" fill={C.ochre} />
+              <circle cx="470" cy="110" r="42" fill={C.gold} />
             </Float>
           </motion.g>
           <Float distance={6} duration={4} delay={1}>
@@ -445,7 +445,7 @@ export function MotifPanel({ variant, className = '' }: { variant: 'clay' | 'for
             cx="300"
             cy="250"
             r="128"
-            fill={C.ochre}
+            fill={C.gold}
             variants={{ hidden: { y: 120 }, show: { y: 0, transition: { duration: 1.8, ease } } }}
           />
           <motion.circle
@@ -453,7 +453,7 @@ export function MotifPanel({ variant, className = '' }: { variant: 'clay' | 'for
             cy="250"
             r="168"
             fill="none"
-            stroke={C.ochre}
+            stroke={C.gold}
             strokeOpacity="0.4"
             strokeWidth="1.5"
             animate={{ scale: [1, 1.04, 1] }}
@@ -463,7 +463,7 @@ export function MotifPanel({ variant, className = '' }: { variant: 'clay' | 'for
             <Sprig x={300} y={400} scale={1.55} color={C.paper} />
           </Sway>
           <Float distance={8} duration={5}>
-            <circle cx="110" cy="96" r="14" fill={C.clay} />
+            <circle cx="110" cy="96" r="14" fill={C.violet} />
           </Float>
         </>
       )}
@@ -472,7 +472,7 @@ export function MotifPanel({ variant, className = '' }: { variant: 'clay' | 'for
 }
 
 /** Paired chevrons, a nod to the bold arrows in West African print. Draws in on scroll. */
-export function Chevrons({ className = '', color = C.clay }: { className?: string; color?: string }) {
+export function Chevrons({ className = '', color = C.violet }: { className?: string; color?: string }) {
   return (
     <svg viewBox="0 0 80 64" className={className} fill="none" aria-hidden="true">
       {['M8 8 L32 32 L8 56', 'M40 8 L64 32 L40 56'].map((d, i) => (

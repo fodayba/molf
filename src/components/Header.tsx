@@ -121,7 +121,7 @@ function MobileMenu({
               onClick={onClose}
               className="flex min-h-12 items-center gap-2 rounded-2xl border border-line px-4 text-ink"
             >
-              <Mail className="h-4 w-4 shrink-0 text-forest" strokeWidth={1.5} aria-hidden="true" />
+              <Mail className="h-4 w-4 shrink-0 text-grape" strokeWidth={1.5} aria-hidden="true" />
               Email us
             </a>
             <a
@@ -129,7 +129,7 @@ function MobileMenu({
               onClick={onClose}
               className="flex min-h-12 items-center gap-2 rounded-2xl border border-line px-4 text-ink"
             >
-              <Phone className="h-4 w-4 shrink-0 text-forest" strokeWidth={1.5} aria-hidden="true" />
+              <Phone className="h-4 w-4 shrink-0 text-grape" strokeWidth={1.5} aria-hidden="true" />
               Call us
             </a>
           </div>

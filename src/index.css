@@ -3,44 +3,44 @@
 /*
  * Design system
  * -------------
- * Neutrals carry the layout; the four earth accents live mainly in artwork.
- *   paper     page background (warm cream)
- *   sand      alternate section background
+ * Colours come from the MOL Foundation logo: purple and gold.
+ *   paper     page background (warm off-white)
+ *   sand      alternate section background (faint lilac)
  *   line      hairline borders
  *   ink       headings, primary buttons, dark sections
  *   ink-soft  body text
  *   muted     secondary text, labels
- *   indigo    deep indigo. Feature sections, artwork
- *   ochre     sun motif, artwork only
- *   clay      terracotta. Accent words, eyebrow rules, artwork
- *   forest    Sierra Leone green. Icons, leaves
+ *   plum      deep purple. Feature sections, artwork
+ *   gold      brand gold. Sun motif, accents on dark backgrounds
+ *   violet    brand purple. Accent words, eyebrow rules, artwork
+ *   grape     mid purple. Icons, button hover, artwork
  */
 @theme {
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
 
-  --color-paper: #f6f1e7;
-  --color-sand: #ece4d3;
-  --color-line: #ddd3bf;
-  --color-ink: #1c1a17;
-  --color-ink-soft: #4b463d;
-  --color-muted: #7f776a;
-  --color-indigo: #1f3a5f;
-  --color-ochre: #d39a2c;
-  --color-clay: #c4532d;
-  --color-forest: #2f5a3f;
+  --color-paper: #faf8f5;
+  --color-sand: #f1ecf3;
+  --color-line: #e3dbe6;
+  --color-ink: #1e1428;
+  --color-ink-soft: #4a4054;
+  --color-muted: #776d82;
+  --color-plum: #3d0f63;
+  --color-gold: #f5b400;
+  --color-violet: #7b1fc9;
+  --color-grape: #5a189a;
 }
 
-/* Woven strip inspired by Sierra Leonean country cloth. */
+/* Woven strip in the brand colours. */
 @utility cloth-stripe {
   background-image: repeating-linear-gradient(
     90deg,
-    var(--color-indigo) 0 56px,
-    var(--color-ochre) 56px 64px,
-    var(--color-clay) 64px 104px,
+    var(--color-plum) 0 56px,
+    var(--color-gold) 56px 64px,
+    var(--color-violet) 64px 104px,
     var(--color-paper) 104px 108px,
-    var(--color-forest) 108px 148px,
-    var(--color-ochre) 148px 154px
+    var(--color-grape) 108px 148px,
+    var(--color-gold) 148px 154px
   );
 }
 
@@ -74,7 +74,7 @@
   }
 
   ::selection {
-    @apply bg-indigo text-paper;
+    @apply bg-plum text-paper;
   }
 
   :focus-visible {

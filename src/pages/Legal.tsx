@@ -41,7 +41,7 @@ function LegalLayout({ title, children }: { title: string; children: ReactNode }
           <a href="/" aria-label={`${site.name}, home`}>
             <Logo />
           </a>
-          <a href="/" className="text-sm text-ink hover:text-forest">
+          <a href="/" className="text-sm text-ink hover:text-grape">
             Back to the site
           </a>
         </Container>

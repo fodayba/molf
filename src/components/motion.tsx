@@ -238,7 +238,7 @@ export function Tilt({ children, className = '', max = 7 }: { children: ReactNod
   )
 }
 
-/** Soft ochre glow that follows the cursor across a card. Parent needs `relative group overflow-hidden`. */
+/** Soft gold glow that follows the cursor across a card. Parent needs `relative group overflow-hidden`. */
 export function Spotlight() {
   const mx = useMotionValue(-400)
   const my = useMotionValue(-400)

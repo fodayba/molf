@@ -15,13 +15,13 @@ export function Container({ children, className = '' }: { children: ReactNode; c
   return <div className={`mx-auto w-full max-w-6xl px-6 sm:px-8 lg:px-10 ${className}`}>{children}</div>
 }
 
-type Tone = 'paper' | 'sand' | 'ink' | 'indigo'
+type Tone = 'paper' | 'sand' | 'ink' | 'plum'
 
 const tones: Record<Tone, string> = {
   paper: 'bg-paper',
   sand: 'bg-sand',
   ink: 'bg-ink text-paper/70',
-  indigo: 'bg-indigo text-paper/75',
+  plum: 'bg-plum text-paper/75',
 }
 
 export function Section({
@@ -53,7 +53,7 @@ export function Eyebrow({ children, light = false, center = false }: { children:
         light ? 'text-paper/60' : 'text-muted'
       } ${center ? 'justify-center' : ''}`}
     >
-      <span className={`h-0.5 w-8 rounded-full ${light ? 'bg-ochre' : 'bg-clay'}`} aria-hidden="true" />
+      <span className={`h-0.5 w-8 rounded-full ${light ? 'bg-gold' : 'bg-violet'}`} aria-hidden="true" />
       {children}
     </p>
   )

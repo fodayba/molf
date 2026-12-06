@@ -112,14 +112,14 @@ function DetailRow({ label, value, copyable = false }: { label: string; value: s
               type="button"
               {...({ command: '--copy', commandfor: valueId } as Record<string, string>)}
               aria-label={`Copy ${label.toLowerCase()}: ${value}`}
-              className="peer group/copy inline-flex min-h-9 min-w-9 items-center justify-center rounded-full px-2 text-muted transition-colors duration-300 hover:bg-sand hover:text-ink data-[copied]:text-forest data-[failed]:text-clay"
+              className="peer group/copy inline-flex min-h-9 min-w-9 items-center justify-center rounded-full px-2 text-muted transition-colors duration-300 hover:bg-sand hover:text-ink data-[copied]:text-grape data-[failed]:text-violet"
             >
               <Copy className="h-3.5 w-3.5 group-data-[copied]/copy:hidden" strokeWidth={1.5} aria-hidden="true" />
               <Check className="hidden h-3.5 w-3.5 group-data-[copied]/copy:block" strokeWidth={2} aria-hidden="true" />
             </button>
             <span
               role="status"
-              className="pointer-events-none absolute right-0 bottom-full mb-1.5 rounded-full bg-ink px-2.5 py-1 text-[0.7rem] whitespace-nowrap text-paper opacity-0 transition-opacity duration-200 peer-data-[copied]:opacity-100 peer-data-[failed]:bg-clay peer-data-[failed]:opacity-100"
+              className="pointer-events-none absolute right-0 bottom-full mb-1.5 rounded-full bg-ink px-2.5 py-1 text-[0.7rem] whitespace-nowrap text-paper opacity-0 transition-opacity duration-200 peer-data-[copied]:opacity-100 peer-data-[failed]:bg-violet peer-data-[failed]:opacity-100"
             />
           </span>
         )}
@@ -158,7 +158,7 @@ export default function App() {
   }
 
   const { bank } = donationMethods
-  const iconClass = 'h-6 w-6 text-forest'
+  const iconClass = 'h-6 w-6 text-grape'
   const contactLinkClass =
     'bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat pb-0.5 transition-[background-size] duration-500 hover:bg-[length:100%_1px]'
 
@@ -195,7 +195,7 @@ export default function App() {
                       delay={0.2}
                       segments={[
                         { text: 'Educate a child,' },
-                        { text: 'build a nation.', italic: true, className: 'text-clay' },
+                        { text: 'build a nation.', italic: true, className: 'text-violet' },
                       ]}
                     />
                   </h1>
@@ -304,7 +304,7 @@ export default function App() {
             </Section>
 
             {/* Founder's statement */}
-            <Section tone="indigo">
+            <Section tone="plum">
               <figure className="mx-auto max-w-4xl text-center">
                 <Reveal>
                   <Eyebrow light center>
@@ -336,7 +336,7 @@ export default function App() {
                     <ul className="border-t border-line">
                       {supportItems.map((item) => (
                         <li key={item} className="flex items-center gap-3 border-b border-line py-4 text-sm text-ink">
-                          <Check className="h-4 w-4 shrink-0 text-forest" strokeWidth={1.5} aria-hidden="true" />
+                          <Check className="h-4 w-4 shrink-0 text-grape" strokeWidth={1.5} aria-hidden="true" />
                           {item}
                         </li>
                       ))}

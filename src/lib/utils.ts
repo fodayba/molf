@@ -1,7 +1,7 @@
 export type ButtonVariant = 'primary' | 'outline' | 'light' | 'outline-light'
 
 const variants: Record<ButtonVariant, string> = {
-  primary: 'bg-ink text-paper hover:bg-forest',
+  primary: 'bg-ink text-paper hover:bg-grape',
   outline: 'border border-ink/20 text-ink hover:border-ink',
   light: 'bg-paper text-ink hover:bg-sand',
   'outline-light': 'border border-paper/30 text-paper hover:border-paper',
