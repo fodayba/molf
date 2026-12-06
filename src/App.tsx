@@ -1,6 +1,6 @@
 import { Check, Copy, Gift, Landmark, Mail } from 'lucide-react'
 import { MotionConfig, useSpring } from 'motion/react'
-import { useEffect, useId, useState, type PointerEvent, type ReactNode } from 'react'
+import { useEffect, useId, type PointerEvent, type ReactNode } from 'react'
 import { HeroArt } from './components/art.tsx'
 import Footer from './components/Footer.tsx'
 import Header from './components/Header.tsx'
@@ -28,20 +28,6 @@ import {
   vision,
 } from './data/site.ts'
 import { buttonClass } from './lib/utils.ts'
-
-const timeFormat = new Intl.DateTimeFormat('en-GB', {
-  timeZone: 'Africa/Freetown',
-  hour: '2-digit',
-  minute: '2-digit',
-  second: '2-digit',
-})
-
-const partsFormat = new Intl.DateTimeFormat('en-GB', {
-  timeZone: 'Africa/Freetown',
-  weekday: 'short',
-  hour: 'numeric',
-  hourCycle: 'h23',
-})
 
 /** Sets up Invoker Commands (`command="--copy"`) with a click fallback for browsers without CommandEvent. */
 function useCopyCommands() {
@@ -153,36 +139,6 @@ function MethodCard({ icon, title, children }: { icon: ReactNode; title: string;
         </div>
         <div className="mt-6">{children}</div>
       </div>
-    </div>
-  )
-}
-
-/** Live local time in Freetown, with whether the office is open (Mon to Fri, 09:00 to 17:00). */
-function FreetownClock() {
-  const [now, setNow] = useState(() => new Date())
-
-  useEffect(() => {
-    const t = window.setInterval(() => setNow(new Date()), 1000)
-    return () => window.clearInterval(t)
-  }, [])
-
-  const parts = Object.fromEntries(partsFormat.formatToParts(now).map((p) => [p.type, p.value]))
-  const hour = Number(parts.hour)
-  const open = !['Sat', 'Sun'].includes(parts.weekday) && hour >= 9 && hour < 17
-
-  return (
-    <div className="rounded-3xl border border-line bg-paper p-7 sm:p-8">
-      <p className="text-[0.7rem] font-medium tracking-[0.22em] text-muted uppercase">Now in Freetown</p>
-      <p className="mt-3 font-serif text-5xl text-ink tabular-nums">
-        <time dateTime={now.toISOString()}>{timeFormat.format(now)}</time>
-      </p>
-      <p className="mt-3 flex items-center gap-2 text-sm">
-        <span className="relative flex h-2 w-2" aria-hidden="true">
-          {open && <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-forest opacity-60" />}
-          <span className={`relative inline-flex h-2 w-2 rounded-full ${open ? 'bg-forest' : 'bg-muted'}`} />
-        </span>
-        {open ? 'Our office is open' : 'Our office is currently closed.'}
-      </p>
     </div>
   )
 }
@@ -414,9 +370,6 @@ export default function App() {
                     title="Get in touch."
                     intro="Questions about membership, sponsoring a child, partnerships or donations? We’d be glad to hear from you."
                   />
-                  <Reveal delay={0.15} className="mt-8">
-                    <FreetownClock />
-                  </Reveal>
                 </div>
 
                 <div className="lg:col-span-6 lg:col-start-7 lg:pt-4">

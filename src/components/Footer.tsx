@@ -13,13 +13,16 @@ const socialLinks = [
 const headingClass = 'text-[0.7rem] font-medium tracking-[0.22em] text-paper/40 uppercase'
 const linkClass = 'text-sm text-paper/70 transition-colors duration-300 hover:text-paper'
 
-export default function Footer() {
+/** `onHome` is false on the legal pages, so section links point back to the home page. */
+export default function Footer({ onHome = true }: { onHome?: boolean }) {
+  const base = onHome ? '' : '/'
+
   return (
     <footer className="bg-ink text-paper/70">
       <div className="cloth-stripe h-2" aria-hidden="true" />
       <Container className="grid grid-cols-2 gap-x-8 gap-y-12 py-20 lg:grid-cols-12">
         <div className="col-span-2 lg:col-span-5">
-          <a href="#top" aria-label="Make Our Leaders Foundation, back to top" className="inline-block">
+          <a href={onHome ? '#top' : '/'} aria-label="Make Our Leaders Foundation, back to top" className="inline-block">
             <Logo light />
           </a>
           <p className="mt-8 max-w-sm text-sm leading-relaxed text-paper/60">{site.description}</p>
@@ -30,7 +33,7 @@ export default function Footer() {
           <ul className="mt-6 space-y-3">
             {[...navLinks, { href: '#donate', label: 'Donate' }].map((link) => (
               <li key={link.href}>
-                <a href={link.href} className={linkClass}>
+                <a href={base + link.href} className={linkClass}>
                   {link.label}
                 </a>
               </li>
@@ -73,9 +76,20 @@ export default function Footer() {
       <div className="border-t border-paper/10">
         <Container className="flex flex-col gap-2 py-8 text-xs text-paper/40 sm:flex-row sm:justify-between">
           <p>
-            © {currentYear} {site.name}
+            © {currentYear} {site.name}. Registered charity in England and Wales No. {site.charityNumber}.
           </p>
-          <p>London, United Kingdom · Freetown, Sierra Leone</p>
+          <ul className="flex gap-6">
+            <li>
+              <a href="/privacy" className="transition-colors hover:text-paper">
+                Privacy policy
+              </a>
+            </li>
+            <li>
+              <a href="/terms" className="transition-colors hover:text-paper">
+                Terms of use
+              </a>
+            </li>
+          </ul>
         </Container>
       </div>
     </footer>

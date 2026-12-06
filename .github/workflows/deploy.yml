@@ -10,7 +10,6 @@
 #   FIREBASE_PROJECT_ID   molf-site
 #   WIF_PROVIDER          projects/<number>/locations/global/workloadIdentityPools/github/providers/github
 #   WIF_SERVICE_ACCOUNT   github-deployer@molf-site.iam.gserviceaccount.com
-#   VITE_FORMSPREE_ID     (optional) Formspree form ID for the contact form
 
 name: CI/CD
 
@@ -49,8 +48,6 @@ jobs:
       - run: npm run lint
 
       - run: npm run build
-        env:
-          VITE_FORMSPREE_ID: ${{ vars.VITE_FORMSPREE_ID }}
 
       - uses: actions/upload-artifact@v7
         with:

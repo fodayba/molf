@@ -1,8 +1,7 @@
 /**
  * Central content file for the site.
  *
- * Content is copied from the foundation's previous website (makeourleaders.org,
- * Wayback Machine snapshots from 2026). Photos live in public/images.
+ * Copy supplied by the foundation for the brochure site. Photos live in public/images.
  */
 
 export const site = {
@@ -12,6 +11,8 @@ export const site = {
   description:
     'We empower underprivileged children in Sierra Leone through education, so they can reach their full potential and become future leaders.',
   charityNumber: '1167909',
+  /** ICO data protection registration number. Shown in the privacy policy once filled in. */
+  icoNumber: '' as string,
   founded: 2013,
   contact: {
     email: 'info@makeourleaders.org',
@@ -39,12 +40,6 @@ export const site = {
     instagram: 'https://www.instagram.com/makeourleaders',
     x: 'https://x.com/makeourleaders',
   },
-  /**
-   * Formspree form ID for the contact and volunteer forms.
-   * Create a form at https://formspree.io, then set VITE_FORMSPREE_ID in a
-   * .env.local file. The forms show a setup notice until it is set.
-   */
-  formspreeId: import.meta.env.VITE_FORMSPREE_ID as string | undefined,
 }
 
 export const navLinks = [
@@ -53,62 +48,6 @@ export const navLinks = [
   { href: '#support', label: 'Support' },
   { href: '#contact', label: 'Contact' },
 ] as const
-
-export const stats = [
-  { value: String(new Date().getFullYear() - site.founded), label: `Years of support since ${site.founded}` },
-  { value: '3', label: 'Schools supported in Kambia' },
-  { value: '10', label: 'Children fully sponsored by 2014' },
-  { value: '2', label: 'Chapters, in London and Freetown' },
-]
-
-export type Program = {
-  slug: string
-  title: string
-  summary: string
-  description: string
-  highlights: string[]
-  icon: 'graduation' | 'users' | 'briefcase' | 'landmark'
-}
-
-export const programs: Program[] = [
-  {
-    slug: 'school-essentials',
-    title: 'Scholarships & school essentials',
-    summary:
-      'Scholarships, uniforms, stationery and other school essentials for the children we sponsor in Kambia.',
-    description:
-      'Each December we present school essentials to the children we support at Kolenten Secondary, SLMB and KDEC schools in Kambia town, in the northern province where our founder first saw children of school age working instead of learning.',
-    highlights: ['Kolenten Secondary, SLMB and KDEC schools', 'Uniforms, stationery and essentials', 'Annual presentation in December'],
-    icon: 'graduation',
-  },
-  {
-    slug: 'study-centre',
-    title: 'Kambia study & resource centre',
-    summary: 'Building a study and resource centre so the children of Kambia have a good place to learn.',
-    description:
-      'Proceeds from our fundraising events, including our Family & Friends Fun Day, go towards the centre. We made a site visit on 24 December 2019, when completion was planned for December 2020.',
-    highlights: ['Kambia, Northern Province', 'Funded by members and patrons', 'Site visit in December 2019'],
-    icon: 'landmark',
-  },
-  {
-    slug: 'reach-for-the-stars',
-    title: 'Reach for the Stars awards',
-    summary: 'Education achievement awards that honour high-achieving students and teachers across Sierra Leone.',
-    description:
-      'Inspired by Kofi Annan’s words, “Literacy is a bridge from misery to hope”, the awards recognise students and teachers for their hard work through the academic year, to motivate others to strive for excellence.',
-    highlights: ['Students and teachers honoured', 'With Frenzy Network SL, Focus 1000 and Pikin Bizness', 'Celebrating academic excellence'],
-    icon: 'users',
-  },
-  {
-    slug: 'hunger-and-relief',
-    title: 'Fighting hunger & crisis relief',
-    summary: 'Food, nutrition and emergency support for children and communities in times of need.',
-    description:
-      'We donated food and essentials to victims of the Ebola outbreak and the mudslide disaster, provided breakfast with Orange Foundation at Ola During Children’s Hospital in Freetown, and supported the Sierra Leone COVID-19 Rapid Response Team in the UK.',
-    highlights: ['Ebola and mudslide relief', 'Breakfast at Ola During Children’s Hospital', 'COVID-19 support in the UK'],
-    icon: 'briefcase',
-  },
-]
 
 export type TeamMember = {
   name: string
@@ -180,243 +119,6 @@ export const supportItems = [
   'Financial contributions of any amount',
 ]
 
-export const milestones = [
-  { year: '2013', text: 'MOL Foundation founded in London by Isatu Mansaray.' },
-  { year: '2014', text: 'Supporting KDEC and SLMB primary schools in Kambia, with 10 children fully sponsored.' },
-  { year: '2015', text: 'Uniforms and stationery presented to the children we sponsor.' },
-  { year: '2018', text: 'Reach for the Stars achievement awards, with Frenzy Network SL, Focus 1000 and Pikin Bizness.' },
-  { year: '2019', text: 'Site visit for the Kambia study and resource centre, and school essentials for three Kambia schools.' },
-  { year: '2020', text: '£500 and water donated to the Sierra Leone COVID-19 Rapid Response Team in the UK.' },
-  { year: '2021', text: 'Sierra Leone chapter launched, and breakfast for Ola During Children’s Hospital with Orange Foundation.' },
-  { year: '2023', text: 'First Youth Education & Empowerment Workshop in the UK.' },
-]
-
-export type NewsPost = {
-  slug: string
-  title: string
-  date: string // ISO date
-  category: 'Our Work' | 'Community Outreach' | 'Events'
-  excerpt: string
-  body: string[]
-  image: string
-  gallery: string[]
-}
-
-/** Paths to a post's gallery photos: /images/news/<slug>/01.jpg … */
-const photos = (slug: string, count: number) =>
-  Array.from({ length: count }, (_, i) => `/images/news/${slug}/${String(i + 1).padStart(2, '0')}.jpg`)
-
-const cover = (slug: string) => `/images/news/${slug}/cover.jpg`
-
-/** Newest first. */
-export const newsPosts: NewsPost[] = [
-  {
-    slug: 'youth-education-empowerment-workshop',
-    title: 'Youth Education & Empowerment Workshop',
-    date: '2023-01-25',
-    category: 'Our Work',
-    excerpt: 'Our first workshop on empowering young people in Black and ethnic minority communities in the UK.',
-    body: [
-      'Make Our Leaders Foundation (MOL) on Saturday 21 January 2023 held its first workshop on empowering youths within the Black and ethnic minority communities in the UK. The aim of the workshop is to educate and empower our children to succeed in their various communities amidst adversity. The session was educative, informative, interactive and useful.',
-      'Key outcomes will be posted at the end of our last workshop, which is scheduled for May 2023.',
-    ],
-    image: cover('youth-education-empowerment-workshop'),
-    gallery: photos('youth-education-empowerment-workshop', 18),
-  },
-  {
-    slug: 'new-mol-chapter-in-sierra-leone',
-    title: 'New MOL chapter in Sierra Leone',
-    date: '2021-12-31',
-    category: 'Our Work',
-    excerpt: 'On 26 December 2021 we launched the Sierra Leone chapter of MOL Foundation.',
-    body: [
-      'Make Our Leaders Foundation on Sunday 26 December 2021 launched the Sierra Leone chapter. Many thanks to the families, friends, sponsors and partners of MOL Foundation. Together we can make a difference.',
-    ],
-    image: cover('new-mol-chapter-in-sierra-leone'),
-    gallery: photos('new-mol-chapter-in-sierra-leone', 8),
-  },
-  {
-    slug: 'breakfast-with-orange-foundation',
-    title: 'Providing breakfast in partnership with Orange Foundation',
-    date: '2021-12-12',
-    category: 'Our Work',
-    excerpt: 'With Orange Foundation, we presented breakfast items to the children at Ola During Children’s Hospital in Freetown.',
-    body: [
-      'Make Our Leaders Foundation, in partnership with Orange Foundation, today presented breakfast items to the children in Ola During Children’s Hospital, Freetown.',
-      'We believe that breakfast is the most important meal of the day, as it replenishes the supply of glucose to boost energy levels. It also provides essential nutrients needed for good health and general well-being.',
-      'We want to extend our appreciation to all those who made this possible. “Each of us can make a difference… Together we make a change.”',
-    ],
-    image: cover('breakfast-with-orange-foundation'),
-    gallery: photos('breakfast-with-orange-foundation', 11),
-  },
-  {
-    slug: 'covid-19-rapid-response-team',
-    title: 'Supporting the Sierra Leone COVID-19 Rapid Response Team in the UK',
-    date: '2020-04-20',
-    category: 'Community Outreach',
-    excerpt: 'Our members donated £500 and ten packs of water to the Sierra Leone COVID-19 Rapid Response Team in the UK.',
-    body: [
-      'The coronavirus outbreak is one of the greatest global health emergencies in living memory, and it has greatly affected the way we all go about our daily lives. In these uncertain times, small acts of kindness can make a huge difference.',
-      'For the past six years, Make Our Leaders Foundation has organised a series of programmes here in the UK to support our vision of providing education for underprivileged children in Sierra Leone. We have also made timely interventions during crises in Sierra Leone, donating food and other essentials to victims of the Ebola outbreak and the mudslide disaster.',
-      'The ongoing, ever-changing COVID-19 pandemic is no exception. On Saturday 18 April, our network of incredible members and associate members donated £500 (five hundred pounds) and ten packs of water to support the unique and incredible work the Sierra Leone COVID-19 Rapid Response Team is doing in these scary and uncertain times.',
-      'The presentation was made by our Director of Operations, Patrick Pratt, and Associate Member Alieu Koroma to Isata Sesay Jalloh, Lead Coordinator of the team. The team provides vital humanitarian and individual support for the most vulnerable in the community. We hope our donation will help make a difference in people’s lives in these unprecedented times.',
-      'Long live MOL Foundation!',
-    ],
-    image: cover('covid-19-rapid-response-team'),
-    gallery: [],
-  },
-  {
-    slug: 'kambia-building-project',
-    title: 'MOL Foundation building project',
-    date: '2020-01-08',
-    category: 'Our Work',
-    excerpt: 'Thanks to your donations, the children of Kambia will have a study and resource centre.',
-    body: [
-      'Make Our Leaders Foundation wishes to thank all those who have supported our fundraising activities and made generous donations towards our projects.',
-      'Because of your support, it will be possible for the children in Kambia to have a conducive study and resource centre, which will contribute immensely to their learning.',
-      'Site visit: 24 December 2019. Proposed building completion: December 2020.',
-      'We appeal to all those who believe in us to continue to support us, so that together we can bring this work to completion.',
-    ],
-    image: cover('kambia-building-project'),
-    gallery: photos('kambia-building-project', 11),
-  },
-  {
-    slug: 'annual-school-presentation-2019',
-    title: 'Annual school presentation',
-    date: '2020-01-03',
-    category: 'Our Work',
-    excerpt: 'School essentials for the children at Kolenten Secondary, SLMB and KDEC schools in Kambia.',
-    body: [
-      'As part of our commitment to support children in education, Make Our Leaders Foundation on 24 December 2019 presented school essentials to children at Kolenten Secondary, SLMB and KDEC schools in Kambia town.',
-    ],
-    image: cover('annual-school-presentation-2019'),
-    gallery: photos('annual-school-presentation-2019', 19),
-  },
-  {
-    slug: 'family-friends-fun-day-2019',
-    title: 'Family & Friends Fun Day & BBQ 2019',
-    date: '2019-06-25',
-    category: 'Events',
-    excerpt: 'An invitation to one of our signature events, on 6 July 2019 in London.',
-    body: [
-      'You are cordially invited to join us for our Family & Friends Fun Day on 6 July 2019. This is one of our signature events and, thanks to your patronage, we have always managed to make it a success.',
-      'This year, 50% of the entrance fee will go towards entertainment for all the children attending: a bouncy castle, face painting and a tombola, with lots of beautiful prizes to be won. The remaining 50% will go towards the completion of our study centre. Please come out and support a worthy cause.',
-      'Entrance fee: adults £10, children free. Bells Gardens Community Centre, 19 Buller Close, London SE15 6UJ, from 14:00 to 22:00.',
-      'Make Our Leaders Foundation: Educate a Child, Build a Nation. Let’s build our nation together.',
-    ],
-    image: cover('family-friends-fun-day-2019'),
-    gallery: [],
-  },
-  {
-    slug: 'reach-for-the-stars-awards',
-    title: 'Reach for the Stars: Achievement Awards Night',
-    date: '2018-11-07',
-    category: 'Events',
-    excerpt: 'Our education achievement awards honour high-achieving students and teachers across Sierra Leone.',
-    body: [
-      'The Reach for the Stars Education Achievement Awards are MOL Foundation’s contribution to promoting education in our beloved country, Sierra Leone.',
-      'Our inspiration came from Kofi Annan, who once said: “Literacy is a bridge from misery to hope.” And: “Education is a human right with immense power to transform. On its foundation rest the cornerstones of freedom, democracy and sustainable human development.” This is what we aim to achieve by motivating our future leaders to strive for excellence, through the education achievement awards.',
-      'The event honours high-achieving students and teachers across the country for their hard work throughout the academic year. We believe such recognition will motivate and inspire others to strive for excellence. We continue to appeal to our patrons to support this initiative celebrating people in academia.',
-      'MOL Foundation will be working in collaboration with Frenzy Network Sierra Leone, Focus 1000 and Pikin Bizness to present this event, celebrating children who have done exceptionally well this academic year.',
-      'Make Our Leaders Foundation: Educate a Child, Build a Nation. Let’s build our nation together.',
-    ],
-    image: cover('reach-for-the-stars-awards'),
-    gallery: [],
-  },
-  {
-    slug: 'fundraising-gala-dinner-2016',
-    title: 'MOL Fundraising Gala Dinner',
-    date: '2016-10-25',
-    category: 'Events',
-    excerpt: 'Thank you to everyone who joined us at our Fundraising Gala Dinner.',
-    body: [
-      'What a delight it was to see you all at our Fundraising Gala Dinner. Simply put, if it wasn’t for supporters like you, we wouldn’t have made such an impact. We are grateful that you believe in our work. Thank you for supporting us.',
-      'Our next fundraising Dinner & Dance is on 8 July 2017. Please save the date.',
-      'May God bless us all.',
-    ],
-    image: cover('fundraising-gala-dinner-2016'),
-    gallery: photos('fundraising-gala-dinner-2016', 11),
-  },
-  {
-    slug: 'school-essentials-2015',
-    title: 'Presentation of school essentials',
-    date: '2015-12-28',
-    category: 'Our Work',
-    excerpt: 'Uniforms and stationery for the children we sponsor.',
-    body: [
-      'As we build our relationship with our beneficiaries, we are reminded how much we have to be grateful to God for His provision. The things we take for granted are the same things that many people are trusting God for.',
-      'On 22 December, we presented school essentials, including uniforms and stationery, to the children we sponsor. MOL Foundation would like to thank all members and sponsors. Together we made this happen.',
-    ],
-    image: cover('school-essentials-2015'),
-    gallery: photos('school-essentials-2015', 9),
-  },
-  {
-    slug: 'help-a-child-in-need-bbq',
-    title: 'Help A Child In Need BBQ',
-    date: '2015-07-20',
-    category: 'Events',
-    excerpt: 'Our annual BBQ raised funds to help more children go to school.',
-    body: [
-      'On Saturday 18 July, friends of MOL Foundation joined us for our annual BBQ. The theme this year was Help a Child in Need, and proceeds from the event will go towards our goals.',
-      'The event was a success thanks to our many patrons, their support and their generous contributions. Thank you all: through us, you have provided the means for more children to go to school. As always, we’re grateful.',
-    ],
-    image: cover('help-a-child-in-need-bbq'),
-    gallery: photos('help-a-child-in-need-bbq', 8),
-  },
-  {
-    slug: 'mol-christmas-2014',
-    title: 'A Very MOL Christmas 2014',
-    date: '2014-12-22',
-    category: 'Community Outreach',
-    excerpt: 'Christmas gifts for the children we support in Kambia.',
-    body: [
-      'On 21 December, Miss Hawa Sumah, our National Coordinator, presented Christmas gifts to our children to put a smile on their faces this Christmas. This was in addition to the rice and cash donations made to the children under our foundation during the three-day lockdown.',
-      'We are currently working in Kambia town, supporting two primary schools (KDEC and SLMB), with 10 children entirely under our umbrella. Our vision is that every child must go to school.',
-      'In partnership with our sponsors, we aim to provide educational support in the form of scholarships and other educational essentials.',
-      'We would like to thank our board members, Miss Sumah and Mr Nabie Turay (our Local Coordinator). MOL Foundation could not have done this without your support. Let us continue to work together for the good of the children of Sierra Leone.',
-    ],
-    image: cover('mol-christmas-2014'),
-    gallery: photos('mol-christmas-2014', 8),
-  },
-]
-
-/** Ways the foundation raises funds (from the previous "Support Us" page). */
-export const fundraisingActivities = [
-  'Members’ monthly contributions',
-  'Day outings',
-  'Dinner and dance',
-  'Field trips',
-  'Barbecue fun day events',
-  'Appeal letters for financial support',
-]
-
-export type FoundationEvent = {
-  title: string
-  date: string // ISO date
-  time: string
-  location: string
-  text: string
-}
-
-/** Most recent events listed on the previous website. */
-export const pastEvents: FoundationEvent[] = [
-  {
-    title: 'Outing to Southend Beach',
-    date: '2019-07-20',
-    time: '09:00',
-    location: 'Southend-on-Sea',
-    text: 'A great day out for family and friends of Make Our Leaders Foundation. The coach departed from Burgess Park at 9am prompt.',
-  },
-  {
-    title: 'Family & Friends Fun Day & BBQ',
-    date: '2019-07-06',
-    time: '14:00 to 22:00',
-    location: 'Bells Gardens Community Centre, 19 Buller Close, London SE15 6UJ',
-    text: 'One of our signature events. Half of the entrance fee paid for children’s entertainment and half went towards completing our study centre.',
-  },
-]
-
-/** Donation details shown on the Donate page. */
 export const donationMethods = {
   bank: {
     bankName: 'Santander',

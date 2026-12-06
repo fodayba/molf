@@ -16,7 +16,7 @@
  *   forest    Sierra Leone green. Icons, leaves
  */
 @theme {
-  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
 
   --color-paper: #f6f1e7;
