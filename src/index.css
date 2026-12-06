@@ -80,4 +80,18 @@
   :focus-visible {
     @apply outline-1 outline-offset-4 outline-ink;
   }
+
+  /* Native scrollspy for single-page section navigation, with IntersectionObserver fallback (.target-current). */
+  .scrollspy-nav {
+    scroll-target-group: auto;
+  }
+
+  .scrollspy-nav a:is(:target-current, .target-current) {
+    color: var(--color-ink);
+  }
+
+  .scrollspy-nav a:is(:target-current, .target-current)::after {
+    transform: scaleX(1);
+    opacity: 1;
+  }
 }

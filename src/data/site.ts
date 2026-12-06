@@ -47,12 +47,11 @@ export const site = {
 }
 
 export const navLinks = [
-  { to: '/', label: 'Home' },
-  { to: '/about', label: 'About' },
-  { to: '/programmes', label: 'Programmes' },
-  { to: '/news', label: 'News' },
-  { to: '/get-involved', label: 'Get Involved' },
-  { to: '/contact', label: 'Contact' },
+  { href: '#about', label: 'About' },
+  { href: '#programmes', label: 'Programmes' },
+  { href: '#members', label: 'Members' },
+  { href: '#support', label: 'Support' },
+  { href: '#contact', label: 'Contact' },
 ] as const
 
 export const stats = [

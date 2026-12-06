@@ -3,7 +3,6 @@ import { ArrowUpRight, Mail, Phone } from 'lucide-react'
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Link, NavLink, useLocation } from 'react-router'
 import { navLinks, site } from '../data/site.ts'
 import { ease } from '../lib/motion.ts'
 import { buttonClass } from '../lib/utils.ts'
@@ -39,7 +38,15 @@ function MenuIcon({ open }: { open: boolean }) {
  * Full-screen mobile menu. Rendered in a portal on <body> so it is never trapped
  * inside the header (a backdrop-filter on an ancestor would clip a fixed element).
  */
-function MobileMenu({ headerHeight, onClose }: { headerHeight: number; onClose: () => void }) {
+function MobileMenu({
+  headerHeight,
+  onClose,
+  onNavigate,
+}: {
+  headerHeight: number
+  onClose: () => void
+  onNavigate: (href: string) => void
+}) {
   const firstLink = useRef<HTMLAnchorElement>(null)
 
   useEffect(() => {
@@ -70,32 +77,22 @@ function MobileMenu({ headerHeight, onClose }: { headerHeight: number; onClose: 
             variants={{ show: { transition: { staggerChildren: 0.055, delayChildren: 0.18 } } }}
           >
             {navLinks.map((link, i) => (
-              <motion.li key={link.to} variants={item} className="border-b border-line">
-                <NavLink
+              <motion.li key={link.href} variants={item} className="border-b border-line">
+                <a
                   ref={i === 0 ? firstLink : undefined}
-                  to={link.to}
-                  end={link.to === '/'}
-                  onClick={onClose}
+                  href={link.href}
+                  onClick={(e) => {
+                    e.preventDefault()
+                    onNavigate(link.href)
+                  }}
                   className="group flex min-h-16 items-center gap-5 py-3"
                 >
-                  {({ isActive }) => (
-                    <>
-                      <span className="w-6 font-serif text-sm text-muted">0{i + 1}</span>
-                      <span
-                        className={`flex-1 font-serif text-[2.1rem] leading-none transition-colors duration-300 ${
-                          isActive ? 'text-ink' : 'text-ink/55 group-active:text-ink'
-                        }`}
-                      >
-                        {link.label}
-                      </span>
-                      {isActive ? (
-                        <span className="h-2 w-2 rounded-full bg-clay" aria-label="Current page" />
-                      ) : (
-                        <ArrowUpRight className="h-5 w-5 text-muted" strokeWidth={1.25} aria-hidden="true" />
-                      )}
-                    </>
-                  )}
-                </NavLink>
+                  <span className="w-6 font-serif text-sm text-muted">0{i + 1}</span>
+                  <span className="flex-1 font-serif text-[2.1rem] leading-none text-ink/75 transition-colors duration-300 group-active:text-ink">
+                    {link.label}
+                  </span>
+                  <ArrowUpRight className="h-5 w-5 text-muted" strokeWidth={1.25} aria-hidden="true" />
+                </a>
               </motion.li>
             ))}
           </motion.ul>
@@ -105,15 +102,23 @@ function MobileMenu({ headerHeight, onClose }: { headerHeight: number; onClose: 
           className="mt-auto pt-10"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease, delay: 0.5 }}
+          transition={{ duration: 0.6, ease, delay: 0.4 }}
         >
-          <Link to="/donate" onClick={onClose} className={`${buttonClass('primary')} h-14 w-full text-base`}>
+          <a
+            href="#donate"
+            onClick={(e) => {
+              e.preventDefault()
+              onNavigate('#donate')
+            }}
+            className={`${buttonClass('primary')} h-14 w-full text-base`}
+          >
             Donate
-          </Link>
+          </a>
 
           <div className="mt-8 grid grid-cols-2 gap-3 text-sm">
             <a
               href={`mailto:${site.contact.email}`}
+              onClick={onClose}
               className="flex min-h-12 items-center gap-2 rounded-2xl border border-line px-4 text-ink"
             >
               <Mail className="h-4 w-4 shrink-0 text-forest" strokeWidth={1.5} aria-hidden="true" />
@@ -121,6 +126,7 @@ function MobileMenu({ headerHeight, onClose }: { headerHeight: number; onClose: 
             </a>
             <a
               href={`tel:${site.contact.phone.replace(/[^+\d]/g, '')}`}
+              onClick={onClose}
               className="flex min-h-12 items-center gap-2 rounded-2xl border border-line px-4 text-ink"
             >
               <Phone className="h-4 w-4 shrink-0 text-forest" strokeWidth={1.5} aria-hidden="true" />
@@ -145,27 +151,67 @@ function MobileMenu({ headerHeight, onClose }: { headerHeight: number; onClose: 
 }
 
 export default function Header() {
-  const { pathname } = useLocation()
-  // The menu belongs to the page it was opened on, so any navigation (links, back button) closes it.
-  const [openOn, setOpenOn] = useState<string | null>(null)
-  const open = openOn === pathname
+  const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const lenis = useLenis()
   const { scrollY } = useScroll()
   const toggleRef = useRef<HTMLButtonElement>(null)
-  const close = () => setOpenOn(null)
+  const desktopNavRef = useRef<HTMLElement>(null)
   const headerHeight = scrolled ? 64 : 80
 
   useMotionValueEvent(scrollY, 'change', (v) => setScrolled(v > 12))
 
-  // While open: lock page scroll, make the page behind inert, close on Escape or when widening to desktop.
+  // Scrollspy: mirror native :target-current into aria-current, or fall back to IntersectionObserver.
+  useEffect(() => {
+    const nav = desktopNavRef.current
+    if (!nav) return
+    const links = Array.from(nav.querySelectorAll<HTMLAnchorElement>('a[href^="#"]'))
+    if (links.length === 0) return
+
+    if (typeof CSS !== 'undefined' && CSS.supports('scroll-target-group: auto')) {
+      const syncAriaCurrent = () => {
+        const currentLink = nav.querySelector('a:target-current')
+        links.forEach((link) => {
+          link.setAttribute('aria-current', link === currentLink ? 'true' : 'false')
+        })
+      }
+      syncAriaCurrent()
+      document.addEventListener('scrollend', syncAriaCurrent)
+      return () => document.removeEventListener('scrollend', syncAriaCurrent)
+    }
+
+    const sectionIds = navLinks.map((l) => l.href.slice(1))
+    const sections = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null)
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return
+          const id = entry.target.getAttribute('id')
+          links.forEach((link) => {
+            const isActive = link.getAttribute('href') === `#${id}`
+            link.classList.toggle('target-current', isActive)
+            link.setAttribute('aria-current', String(isActive))
+          })
+        })
+      },
+      { rootMargin: '-45% 0px -50% 0px', threshold: 0 },
+    )
+
+    sections.forEach((section) => observer.observe(section))
+    return () => observer.disconnect()
+  }, [])
+
+  // While mobile menu is open: lock page scroll, make page behind inert, close on Escape or desktop resize.
   useEffect(() => {
     if (!open) return
     const toggle = toggleRef.current
     const behind = [document.getElementById('main'), document.querySelector('body > #root footer')]
     const desktop = window.matchMedia('(min-width: 1024px)')
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpenOn(null)
-    const onWiden = (e: MediaQueryListEvent) => e.matches && setOpenOn(null)
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    const onWiden = (e: MediaQueryListEvent) => e.matches && setOpen(false)
 
     lenis?.stop()
     document.documentElement.style.overflow = 'hidden'
@@ -182,6 +228,18 @@ export default function Header() {
     }
   }, [open, lenis])
 
+  function handleMobileNavigate(href: string) {
+    setOpen(false)
+    const id = href.slice(1)
+    window.requestAnimationFrame(() => {
+      const target = document.getElementById(id)
+      if (!target) return
+      if (lenis) lenis.scrollTo(target)
+      else target.scrollIntoView({ behavior: 'smooth' })
+      window.history.replaceState(null, '', href)
+    })
+  }
+
   return (
     <>
       <header
@@ -196,35 +254,28 @@ export default function Header() {
         <Container
           className={`flex items-center justify-between transition-[height] duration-500 ${scrolled ? 'h-16' : 'h-20'}`}
         >
-          <Link to="/" onClick={close} aria-label="Make Our Leaders Foundation, home" className="shrink-0">
+          <a href="#top" onClick={() => setOpen(false)} aria-label="Make Our Leaders Foundation, back to top" className="shrink-0">
             <Logo />
-          </Link>
+          </a>
 
-          <nav aria-label="Main" className="hidden items-center gap-9 lg:flex">
-            {navLinks.slice(1).map((link) => (
-              <NavLink
-                key={link.to}
-                to={link.to}
-                className={({ isActive }) =>
-                  `relative py-1 text-sm transition-colors duration-300 ${isActive ? 'text-ink' : 'text-muted hover:text-ink'}`
-                }
-              >
-                {({ isActive }) => (
-                  <>
-                    {link.label}
-                    {isActive && (
-                      <motion.span layoutId="nav-underline" className="absolute inset-x-0 -bottom-0.5 h-px bg-ink" transition={spring} />
-                    )}
-                  </>
-                )}
-              </NavLink>
-            ))}
+          <div className="hidden items-center gap-9 lg:flex">
+            <nav ref={desktopNavRef} aria-label="Main" className="scrollspy-nav flex items-center gap-9">
+              {navLinks.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className="relative py-1 text-sm text-muted transition-colors duration-300 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-ink after:opacity-0 after:transition-[transform,opacity] after:duration-300 hover:text-ink"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </nav>
             <Magnetic strength={0.35}>
-              <Link to="/donate" className={`${buttonClass('primary')} h-10 px-6`}>
+              <a href="#donate" className={`${buttonClass('primary')} h-10 px-6`}>
                 Donate
-              </Link>
+              </a>
             </Magnetic>
-          </nav>
+          </div>
 
           <div className="flex items-center gap-2 lg:hidden">
             <AnimatePresence initial={false}>
@@ -236,9 +287,9 @@ export default function Header() {
                   transition={{ duration: 0.25 }}
                   className="hidden min-[400px]:block"
                 >
-                  <Link to="/donate" className={`${buttonClass('primary')} h-10 px-5`}>
+                  <a href="#donate" className={`${buttonClass('primary')} h-10 px-5`}>
                     Donate
-                  </Link>
+                  </a>
                 </motion.span>
               )}
             </AnimatePresence>
@@ -249,7 +300,7 @@ export default function Header() {
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? 'Close menu' : 'Open menu'}
-              onClick={() => setOpenOn(open ? null : pathname)}
+              onClick={() => setOpen((v) => !v)}
             >
               <MenuIcon open={open} />
             </button>
@@ -257,7 +308,9 @@ export default function Header() {
         </Container>
       </header>
 
-      <AnimatePresence>{open && <MobileMenu headerHeight={headerHeight} onClose={close} />}</AnimatePresence>
+      <AnimatePresence>
+        {open && <MobileMenu headerHeight={headerHeight} onClose={() => setOpen(false)} onNavigate={handleMobileNavigate} />}
+      </AnimatePresence>
     </>
   )
 }

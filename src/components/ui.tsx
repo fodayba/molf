@@ -1,9 +1,7 @@
-import { ArrowRight, ImageIcon } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import type { ReactNode } from 'react'
-import { Link } from 'react-router'
 import { buttonClass, type ButtonVariant } from '../lib/utils.ts'
-import { HeaderMotif } from './art.tsx'
-import { Reveal, RevealGroup, RevealItem, SplitHeadline } from './motion.tsx'
+import { RevealGroup, RevealItem } from './motion.tsx'
 
 /*
  * Spacing rhythm used across the site:
@@ -38,7 +36,11 @@ export function Section({
   id?: string
 }) {
   return (
-    <section id={id} className={`py-20 sm:py-24 lg:py-28 ${tones[tone]} ${className}`}>
+    <section
+      id={id}
+      tabIndex={id ? -1 : undefined}
+      className={`scroll-mt-20 py-20 outline-none sm:py-24 lg:py-28 ${tones[tone]} ${className}`}
+    >
       <Container>{children}</Container>
     </section>
   )
@@ -91,76 +93,39 @@ export function SectionHeading({
   )
 }
 
-/** Heading block at the top of every inner page, with a decorative motif. */
-export function PageHeader({
-  eyebrow,
-  title,
-  intro,
-  motif = 0,
-}: {
-  eyebrow: string
-  title: string
-  intro?: string
-  motif?: number
-}) {
-  return (
-    <header className="overflow-hidden border-b border-line">
-      <Container className="grid items-end gap-10 pt-16 sm:pt-20 lg:grid-cols-12 lg:gap-16">
-        <div className="pb-14 sm:pb-20 lg:col-span-8">
-          <Reveal y={12}>
-            <Eyebrow>{eyebrow}</Eyebrow>
-          </Reveal>
-          <h1 className="mt-6 max-w-4xl text-5xl leading-[1.04] sm:text-6xl lg:text-7xl">
-            <SplitHeadline segments={[{ text: title }]} delay={0.15} />
-          </h1>
-          {intro && (
-            <Reveal delay={0.5} className="mt-6 max-w-xl text-lg text-ink-soft" as="p">
-              {intro}
-            </Reveal>
-          )}
-        </div>
-        <HeaderMotif
-          variant={motif}
-          className="-mb-px hidden w-full max-w-[19rem] justify-self-end sm:block lg:col-span-4"
-        />
-      </Container>
-    </header>
-  )
-}
-
 export function ButtonLink({
-  to,
+  href,
   variant = 'primary',
   children,
   className = '',
 }: {
-  to: string
+  href: string
   variant?: ButtonVariant
   children: ReactNode
   className?: string
 }) {
   return (
-    <Link to={to} className={`${buttonClass(variant)} ${className}`}>
+    <a href={href} className={`${buttonClass(variant)} ${className}`}>
       {children}
-    </Link>
+    </a>
   )
 }
 
 /** Understated text link with an arrow that nudges on hover. */
 export function ArrowLink({
-  to,
+  href,
   children,
   light = false,
   label,
 }: {
-  to: string
+  href: string
   children: ReactNode
   light?: boolean
   label?: string
 }) {
   return (
-    <Link
-      to={to}
+    <a
+      href={href}
       aria-label={label}
       className={`group relative after:absolute after:-inset-x-2 after:-inset-y-3 after:content-[''] inline-flex items-center gap-2 border-b pb-1 text-sm font-medium transition-colors duration-300 ${
         light ? 'border-paper/30 text-paper hover:border-paper' : 'border-ink/20 text-ink hover:border-ink'
@@ -172,30 +137,6 @@ export function ArrowLink({
         strokeWidth={1.5}
         aria-hidden="true"
       />
-    </Link>
-  )
-}
-
-/** Stand-in for photography until real images are added. Use `surface="paper"` on sand sections. */
-export function ImagePlaceholder({
-  label,
-  className = '',
-  surface = 'sand',
-}: {
-  label: string
-  className?: string
-  surface?: 'sand' | 'paper'
-}) {
-  return (
-    <div
-      role="img"
-      aria-label={`Placeholder image: ${label}`}
-      className={`flex flex-col items-center justify-center gap-3 overflow-hidden rounded-2xl border border-line text-muted/70 ${
-        surface === 'paper' ? 'bg-paper' : 'bg-sand'
-      } ${className}`}
-    >
-      <ImageIcon className="h-6 w-6" strokeWidth={1} aria-hidden="true" />
-      <span className="px-6 text-center text-[0.65rem] font-medium tracking-[0.22em] uppercase">{label}</span>
-    </div>
+    </a>
   )
 }

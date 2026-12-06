@@ -1,4 +1,3 @@
-import { Link } from 'react-router'
 import { navLinks, site } from '../data/site.ts'
 import Logo from './Logo.tsx'
 import { Container } from './ui.tsx'
@@ -20,18 +19,20 @@ export default function Footer() {
       <div className="cloth-stripe h-2" aria-hidden="true" />
       <Container className="grid grid-cols-2 gap-x-8 gap-y-12 py-20 lg:grid-cols-12">
         <div className="col-span-2 lg:col-span-5">
-          <Logo light />
+          <a href="#top" aria-label="Make Our Leaders Foundation, back to top" className="inline-block">
+            <Logo light />
+          </a>
           <p className="mt-8 max-w-sm text-sm leading-relaxed text-paper/60">{site.description}</p>
         </div>
 
         <div className="lg:col-span-2 lg:col-start-7">
           <h2 className={`${headingClass} font-sans`}>Explore</h2>
           <ul className="mt-6 space-y-3">
-            {[...navLinks.slice(1), { to: '/donate', label: 'Donate' }].map((link) => (
-              <li key={link.to}>
-                <Link to={link.to} className={linkClass}>
+            {[...navLinks, { href: '#donate', label: 'Donate' }].map((link) => (
+              <li key={link.href}>
+                <a href={link.href} className={linkClass}>
                   {link.label}
-                </Link>
+                </a>
               </li>
             ))}
           </ul>
